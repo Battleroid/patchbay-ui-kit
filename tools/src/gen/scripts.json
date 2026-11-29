@@ -96,6 +96,7 @@
     "UploadQueue": [["_ix.js"], ["i_upq.js"]],
     "VirtualList": [["_ix.js"], ["i_vl.js"]],
     "Notice": [["_app.js"], ["i_notice.js"]],
+    "Stack": [["_app.js"], ["i_stack.js"]],
     "ConfirmAction": [["_overlay.js", "_app.js"], ["i_confirm.js"]],
     "AutoSubmit": [["_app.js"], ["i_autosubmit.js"]],
     "BusyRegion": [["_app.js"], ["i_busy.js"]],

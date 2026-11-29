@@ -39,7 +39,8 @@
 [data-edge="hard"] .pb-shell__nav { border-inline-end-color: var(--ink); }
 .pb-shell__main { grid-area: main; min-width: 0; padding: var(--space-6) var(--space-8) var(--space-12); }
 .pb-shell__main:focus { outline: none; }
-.pb-shell__inner { max-width: var(--size-page); margin: 0 auto; }
+/* The page column is a stack: its children (page head, notices, toolbars, tables, pagination) get space-6 between them. */
+.pb-shell__inner { max-width: var(--size-page); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--space-6); }
 .pb-shell__foot { grid-area: foot; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); align-items: center; padding: var(--space-4) var(--space-8); font: 400 var(--pb-text-12)/16px var(--font-mono); color: var(--ink-muted); border-top: var(--stroke-1) solid var(--line); }
 .pb-shell__foot a { color: inherit; }
 .pb-shell__foot .pb-toolbar__spacer { flex: 1; }
@@ -103,6 +104,18 @@
 .pb-layout--left { grid-template-columns: 260px minmax(0, 1fr); }
 .pb-layout__aside { position: sticky; top: calc(var(--pb-head-h, 0px) + var(--space-4)); display: grid; gap: var(--space-4); }
 @media (max-width: 900px) { .pb-layout, .pb-layout--left { grid-template-columns: minmax(0, 1fr); } .pb-layout__aside { position: static; } }
+/* ---------- Stack: a column of components with a gap, so siblings never touch. The modifier says how related they are:
+   --xs (space-2) a label, caption, legend or line of text and the thing it describes; --sm (space-4) the parts of one task (fields, a dialog body, a message and what it is about);
+   default (space-6) components in a page or panel; --lg (space-8) sections. Hidden children take no space. ---------- */
+.pb-stack { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--space-6); }
+.pb-stack--xs { gap: var(--space-2); }
+.pb-stack--sm { gap: var(--space-4); }
+.pb-stack--lg { gap: var(--space-8); }
+:is(.pb-stack, .pb-shell__inner) > .pb-pagehead { margin-bottom: 0; }
+/* The gap is the only space: browser margins on paragraphs, headings, lists and forms give way, and so do the card head's and foot's margins that face it. */
+:is(.pb-stack, .pb-shell__inner) > :where(p, h1, h2, h3, h4, h5, h6, ul, ol, dl, figure, blockquote, pre, hr, form) { margin-block: 0; }
+:is(.pb-stack, .pb-shell__inner) > .pb-card__head { margin-bottom: 0; }
+:is(.pb-stack, .pb-shell__inner) > :is(.pb-card__foot, .pb-fieldset__foot) { margin-top: 0; }
 .pb-shell__inner { container-type: inline-size; }
 @container (max-width: 720px) { .pb-layout, .pb-layout--left { grid-template-columns: minmax(0, 1fr); } .pb-layout__aside { position: static; } }
 

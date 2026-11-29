@@ -23,7 +23,8 @@ Always rebuild before testing; the specs read the root outputs. There's no linte
 - a library calling a `pb*` function its component script doesn't include;
 - an id used in two examples;
 - inline `style`, `on*=` or `<script>` left in example markup;
-- a component missing from `COMPONENT-GUIDE.md`'s index.
+- a component missing from `COMPONENT-GUIDE.md`'s index;
+- a `pb-demo-*` class giving a kit element its margin or gap (space it with `pb-stack`, or in the component's own CSS).
 
 CI (`.github/workflows/checks.yml`) runs `npx playwright test --grep-invert screenshots`. Screenshot baselines (`tests/__screenshots__/`) aren't committed: CI makes them on its own runner through the workflow's `update_screenshots` input, and a local first run just writes local ones. Don't commit local baselines, and don't run `npm run test:update` to make a diff go away.
 
@@ -64,13 +65,14 @@ CI (`.github/workflows/checks.yml`) runs `npx playwright test --grep-invert scre
 - **Examples:**
   - Ids are unique across *all* `pv/*.html`, because the demo and the fixture put every example on one page.
   - Example-only layout goes in `gen/demo.css` as `.pb .pb-demo-<name>-N`, never in `patchbay.css`.
+  - Space between kit elements comes from `pb-stack` or the component's own CSS, never a demo class, because apps don't load `demo.css`. A demo class may lay out the showcase (variants side by side) but not space a component. `tests/k-spacing.spec.mjs` blocks `demo.css` and fails if stacked components touch.
   - Sample media uses the `{{PHOTO1}}`–`{{PHOTO6}}`, `{{THUMB1}}`–`{{THUMB6}}`, `{{SAMPLE}}` and `{{POSTER}}` placeholders.
 - **Demo glue:** the demo runs every component's init files once each, so an init file shared by two components runs twice. Scope glue to its own root (`[data-tpl="…"]`) and make it idempotent.
 - **`demo.html` from `file://`:** it must work opened straight from disk. A `<canvas>` that draws a `media/` image is tainted there, so embed bytes instead (see `init/i_avatar.js`).
 
 ## Adding a component
 
-1. `gen/pv/<Name>.html`: the example markup, every state shown, ids prefixed with the component name.
+1. `gen/pv/<Name>.html`: the example markup, every state shown, ids prefixed with the component name. Stack its parts with `pb-stack` (see `components/Stack/README.md`) so the markup keeps its spacing when copied into an app.
 2. Styles in a `gen/*.css` source (new work usually goes at the end of `app.css`). Tokens only, both edges and themes, plus a `forced-colors` rule if it draws its own borders or fills.
 3. Behavior (if any) in a `gen/pv/_*.js` library, or a new one added to `"bundle"` in `scripts.json`. Add a `pbHook('name','selector',fn);` line in `_hooks.js` at the right point in the order. Add any new public function to `EXPORTS` in `genjs.py`.
 4. `scripts.json` `"components"`: `"<Name>": [[libs], [init files]]`.

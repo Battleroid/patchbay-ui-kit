@@ -373,6 +373,9 @@ button.pb-pill:hover { background: var(--surface-sunk); }
 .pb-legend > span { display: inline-flex; align-items: center; gap: 6px; }
 .pb-legend i { width: 14px; height: 3px; background: var(--c); }
 .pb-legend i.pb-dashed { background: repeating-linear-gradient(90deg, var(--c) 0 4px, transparent 4px 7px); }
+/* A chart's title and legend keep their distance from the plot without help from the page. */
+.pb-chart > .pb-eyebrow:not(:last-child) { display: block; margin-bottom: var(--space-2); }
+.pb-chart > * + .pb-legend { margin-top: var(--space-2); }
 .pb-stat { display: grid; gap: var(--space-1); }
 .pb-stat__value { font: 400 var(--pb-text-28)/32px var(--font-mono); font-variant-numeric: tabular-nums; }
 .pb-stat__value small { font-size: var(--pb-text-15); color: var(--ink-muted); margin-inline-start: 2px; }

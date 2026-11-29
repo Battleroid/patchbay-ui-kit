@@ -5,6 +5,7 @@ C={ # name: (group, height, subtitle, layout)
  'AppIcons':('Foundations',676,'Favicon, home screen and maskable icons, theme-color','rows'),
  'AlertEmail':('Pages',1772,'Alert email that survives mail clients, with dark mode','rows'),
  'Density':('Foundations',808,'Comfortable and compact spacing for dense views','cols'),
+ 'Stack':('Layout',560,'Space between components, by how related they are','cols'),
  'EventCalendar':('Data',1404,'Month and agenda views for schedules and maintenance','rows'),
  'MarkdownEditor':('Forms',1014,'Write, split or preview with a formatting toolbar','rows'),
  'CommentThread':('Layout',479,'Comments with replies, resolve and a composer','cols'),
