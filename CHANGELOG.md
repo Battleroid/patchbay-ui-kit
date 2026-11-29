@@ -15,6 +15,18 @@
 - Demo: a table of contents follows the scroll beside the specimens, marking the current section, with a filter (Enter jumps to the first match). On narrower screens it opens from a Contents button in the top bar. Every band and specimen heading is now a link to itself.
 - Time-series chart: `"xFormat": "date"` in the JSON formats axis ticks (a tick every whole number of days, each under its point) and the tooltip heading as a UTC date with no time of day, for daily series.
 
+- **Stack** (new): `pb-stack` puts space between components that sit one above the other, sized by how related they are: `--xs` 8px (a label or legend and its thing), `--sm` 16px (the parts of one task), the default 24px (components in a page or panel) and `--lg` 32px (sections). Compact density tightens each gap one step. Hidden children take no space.
+- AppShell's page column (`pb-shell__inner`) is now a stack. Its children get `space-6` between them (paragraphs, headings, lists and forms drop their browser margins), so a page header, notice, toolbar, table and pagination no longer touch. Pages that spaced these themselves may see larger gaps.
+- `pbNoticeInto` shows a `hidden` container when it fills it, and hides it again after the notice is dismissed and focus moves on, so an empty notice slot in a stack takes no space.
+- Spacing that only `demo.css` supplied, so copied markup lost it:
+  - ApiTokens: the new-token notice touched the table, and its text touched the CopyField. The dialog's fields touched.
+  - ShareDialog and SessionTimeout dialog bodies.
+  - StatusPage's page rhythm, and Fieldset's stacked section forms.
+  - Labels, legends and notes in about 20 more examples.
+
+  These now use Stack, or patchbay.css spaces them itself: a chart's title and legend, a radio group's legend, the inline action sheet and FilePreview's actions. ShareDialog's invite error is a `pb-field__error`.
+- Guide and checks: `COMPONENT-GUIDE.md` has a "Space between components" section (which gap for which neighbors, which containers already space their children, where feedback goes), and DESIGN.md's Layout states the rule. The build stops when a `pb-demo-*` class gives a kit element its margin or gap. `tests/k-spacing.spec.mjs` loads the examples without `demo.css` and fails if stacked components touch.
+
 ### Breaking (see the migration table below)
 - **Fields:** `div.pb-field` > `label.pb-field__label[for]` + the control with `aria-describedby` (help, error) replaces `label.pb-field` wrapping everything, which made help and error text part of the control's name. Errors are `.pb-field__error#…-error` plus `aria-invalid` on the control; `[data-invalid]` / `:has([aria-invalid=true])` style it. Several controls under one label: `div.pb-field[role=group][aria-labelledby]`.
 - **Events:** every component event is `pb:<name>` (bubbling `CustomEvent`). Value controls keep firing native `input`/`change`; a non-value component `change` is `pb:change`.

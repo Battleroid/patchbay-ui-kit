@@ -29,7 +29,7 @@ SECTIONS=[
  ('forms','Forms',['TextInput','InputTypes','Select','Combobox','TagInput','DatePicker','TimePicker','ColorPicker','CodeInput','CopyField','Checkbox','Radio','Switch','ChoiceCard','Range','DualRange','KeyValue','Fieldset','ErrorSummary','QueryFilter','MarkdownEditor','NotifySettings','AvatarEditor','CodeArea','DropZone','AutoSubmit']),
  ('indicators','Indicators',['Badge','Pill','Notice','Toast','Notifications','Progress','Loading','Tooltip','Popover','Avatar','SiteBanner','UploadQueue','BusyRegion','StorageRing']),
  ('data','Data',['Chart','ChartGround','Sparkline','StatTile','DataTable','DetailList','TreeView','Timeline','TableTools','Diagram','Flow','TimeRange','Heatmap','Gauge','BarChart','Histogram','JsonViewer','EventCalendar','VirtualList','QRCode']),
- ('layout','Layout',['Card','CollectionCard','ListItem','Tabs','Disclosure','Breadcrumbs','Steps','Pagination','EmptyState','Resizable','Sortable','CommentThread','MobileNav','SessionTimeout','Dialog','ImageViewer','MediaPlayer','Media','MediaList','Prose','SkipLink','MediaState']),
+ ('layout','Layout',['Stack','Card','CollectionCard','ListItem','Tabs','Disclosure','Breadcrumbs','Steps','Pagination','EmptyState','Resizable','Sortable','CommentThread','MobileNav','SessionTimeout','Dialog','ImageViewer','MediaPlayer','Media','MediaList','Prose','SkipLink','MediaState']),
  ('homelab','Homelab',['LogViewer','LogExplorer','ShareDialog','FilePreview','Terminal','DiffViewer','FileBrowser','CronBuilder','StorageBar','Rack']),
  ('pages','Pages',['SiteHeader','AppShell','Dashboard','SettingsPage','ProfilePage','SignIn','ApiTokens','PrintReport','AlertEmail','StatusPage']),
 ]

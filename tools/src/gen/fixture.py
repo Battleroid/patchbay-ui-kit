@@ -39,7 +39,32 @@ def page(title,scripts):
 {body}{scripts}
 </body></html>
 '''
+# demo.css is loaded only by the demo, the examples and this fixture, never by an app. If a pb-demo-* class gives a kit element its
+# margin or gap, an app that copies the markup loses that space and the components touch, so the build stops on it.
+SPACING=re.compile(r'(?:^|;)\s*(gap|row-gap|margin|margin-top|margin-bottom|margin-block|margin-block-start|margin-block-end)\s*:\s*([^;]+)')
+def vertical(prop,val,decls):
+    if prop in ('gap','row-gap'):
+        # Only the row gap separates stacked things, and only in a grid or a column flexbox (an undeclared display could be either).
+        d=re.search(r'(?:^|;)\s*display\s*:\s*([\w-]+)',decls); col=re.search(r'flex-direction\s*:\s*column',decls)
+        return val.split()[0]!='0' and (not d or 'grid' in d.group(1) or bool(col))
+    v=val.split()
+    if prop=='margin': v=[v[0]]+([v[2]] if len(v)>2 else v[:1])
+    return any(x not in ('0','auto') for x in v)
+def check_demo_spacing():
+    css=open(os.path.join(S.PV,'..','demo.css')).read()
+    rules={m.group(1):m.group(2) for m in re.finditer(r'\.pb \.(pb-demo-[\w-]+)\{([^}]*)\}',css)}
+    bad=[]
+    for n in COMPONENTS:
+        h=open(os.path.join(S.PV,n+'.html')).read()
+        for m in re.finditer(r'<([a-z][\w-]*)[^>]*?\sclass="([^"]*)"',h):
+            cls=m.group(2).split()
+            if not any(c.startswith('pb-') and not c.startswith('pb-demo-') for c in cls): continue
+            for c in cls:
+                if any(vertical(p,v.strip(),rules[c]) for p,v in SPACING.findall(rules.get(c,''))):
+                    bad.append(f'  pv/{n}.html: <{m.group(1)} class="{m.group(2)}"> gets its spacing from {c}')
+    if bad: raise SystemExit('fixture: demo-only classes space kit elements, so the space disappears in an app that copies the markup.\n'+'\n'.join(bad)+'\nUse pb-stack (see Stack) or give the component its own spacing in patchbay.css.')
 def write(out):
+    check_demo_spacing()
     os.makedirs(out,exist_ok=True)
     open(os.path.join(out,'csp.html'),'w').write(page('Patchbay CSP fixture','<script src="../../patchbay.js" data-pb-auto></script>\n<script src="csp-setup.js"></script>'))
     open(os.path.join(out,'csp-esm.html'),'w').write(page('Patchbay CSP fixture (module)','<script src="csp-setup.js"></script>\n<script type="module" src="csp-esm.js"></script>'))

@@ -1,0 +1,19 @@
+<div class="pb-stack pb-stack--lg" data-stack-demo>
+  <section class="pb-stack" aria-labelledby="stack-shares">
+    <div class="pb-toolbar"><h3 class="pb-card__title" id="stack-shares">Shares</h3><span class="pb-toolbar__spacer"></span><button type="button" class="pb-btn pb-btn--sm" data-stack-fail>Fail a save</button><button type="button" class="pb-btn pb-btn--sm" data-stack-ok>Save</button></div>
+    <div class="pb-stack pb-stack--sm">
+      <div data-stack-slot tabindex="-1" hidden></div>
+      <div class="pb-tablewrap"><div class="pb-tablescroll"><table class="pb-table">
+        <thead><tr><th>Name</th><th>Opens</th><th>Expires</th></tr></thead>
+        <tbody>
+          <tr><td><span class="pb-table__name">Rack rebuild</span></td><td class="pb-mono">14</td><td class="pb-mono">in 7d</td></tr>
+          <tr><td><span class="pb-table__name">VM backup</span></td><td class="pb-mono">2</td><td><span class="pb-badge" data-status="warn"><span class="pb-icon"></span>1 left</span></td></tr>
+        </tbody></table></div></div>
+    </div>
+    <p class="pb-note">2 shares · 18.2 GB</p>
+  </section>
+  <section class="pb-stack" aria-labelledby="stack-pool">
+    <h3 class="pb-card__title" id="stack-pool">Storage</h3>
+    <div class="pb-card pb-stack pb-stack--xs"><span class="pb-eyebrow">tank · used</span><div class="pb-stat__value">62<small>%</small></div><meter class="pb-meterbar" min="0" max="100" low="70" high="90" optimum="10" value="62" aria-label="tank used"></meter></div>
+  </section>
+</div>
