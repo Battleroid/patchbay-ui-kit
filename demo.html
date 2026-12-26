@@ -1862,7 +1862,7 @@ button.pb-item { width: 100%; font: inherit; text-align: start; background: none
 .pb-item__lead--thumb > img, .pb-item__lead--thumb > video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .pb-item__lead--wide { width: 56px; }
 .pb-list--compact .pb-item__lead--wide { width: 44px; }
-.pb-mediagrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--tile-min, 160px), 1fr)); gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.pb-mediagrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--tile-min, 160px), 1fr)); gap: var(--space-3); width: 100%; margin: 0; padding: 0; list-style: none; }
 .pb-mediagrid > * { min-width: 0; }
 .pb-tile-media { display: grid; gap: var(--space-1); margin: 0; color: inherit; text-decoration: none; }
 .pb-tile-media__img { display: block; width: 100%; aspect-ratio: var(--tile-ratio, 4 / 3); object-fit: cover; background: var(--surface-sunk); border-radius: var(--pb-r-md); }
@@ -3436,7 +3436,6 @@ a.pb-media__name:hover { text-decoration: underline; }
 
 /* A busy button keeps its label ("Syncing…") and ignores clicks. */
 button[aria-busy="true"] { cursor: progress; pointer-events: none; opacity: 0.75; }
-.pb-mediagrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 220px)); gap: var(--space-3); width: 100%; }
 .pb-ring__pct { font: 500 var(--pb-text-12)/16px var(--font-mono); font-variant-numeric: tabular-nums; }
 .pb-ring:has(.pb-ring__pct) { width: auto; grid-auto-flow: column; gap: 6px; padding-inline: 8px; }
 
@@ -4686,7 +4685,7 @@ Nov 22 03:00:14 restic[812]: done</pre></div>
     <div class="pb-kv__row"><span class="pb-input"><input value="DB_PASSWORD" aria-label="Key"></span><span class="pb-input"><input type="password" value="hunter2hunter2" aria-label="Value"></span><button type="button" class="pb-btn pb-btn--icon" aria-pressed="true" aria-label="Mark secret" data-secret><span class="pb-icon pb-icon--lock"></span></button><button type="button" class="pb-btn pb-btn--ghost pb-btn--icon" aria-label="Remove DB_PASSWORD" data-remove><span class="pb-icon pb-icon--trash"></span></button></div>
     <button type="button" class="pb-btn pb-btn--ghost pb-btn--sm pb-kv__add" data-add><span class="pb-icon pb-icon--plus"></span>Add variable</button>
   </div>
-  <span class="pb-field__help">Secret values are hidden and never shown in logs.</span></div></div></section><section class="spec" id="c-fieldset"><header class="spec__meta"><h3 class="spec__name"><a class="hlink" href="#c-fieldset">Fieldset</a></h3><p class="spec__note">Fieldset groups a form section under a legend, and the section&#x27;s actions always sit inside it, never floating below..</p></header><div class="spec__demo"><div class="pb-stack">
+  <span class="pb-field__help">Secret values are hidden and never shown in logs.</span></div></div></section><section class="spec" id="c-fieldset"><header class="spec__meta"><h3 class="spec__name"><a class="hlink" href="#c-fieldset">Fieldset</a></h3><p class="spec__note">Fieldset groups a form section under a legend, and the section&#x27;s actions always sit inside it, never floating below.</p></header><div class="spec__demo"><div class="pb-stack">
 <form class="pb-form" data-section>
   <fieldset class="pb-fieldset"><legend>Access</legend>
     <div class="pb-inline">
@@ -4923,7 +4922,7 @@ services:
     <span class="pb-pill pb-pill--yellow">beta</span><span class="pb-pill pb-pill--mint">public</span><span class="pb-pill pb-pill--red">deprecated</span>
   </div>
   <div aria-label="Tags" class="pb-demo-badge-1"><span class="pb-pill" data-hue="1">backup</span><span class="pb-pill" data-hue="2">media</span><span class="pb-pill" data-hue="3">infra</span><span class="pb-pill" data-hue="4">family</span><span class="pb-pill" data-hue="5">work</span><span class="pb-pill" data-hue="6">archive</span></div>
-</div></div></section><section class="spec" id="c-notice"><header class="spec__meta"><h3 class="spec__name"><a class="hlink" href="#c-notice">Notice</a></h3><p class="spec__note">Notices are inline messages inside a page or form: tint ground, full outline, icon, title, optional body and actions..</p></header><div class="spec__demo"><div class="pb-stack">
+</div></div></section><section class="spec" id="c-notice"><header class="spec__meta"><h3 class="spec__name"><a class="hlink" href="#c-notice">Notice</a></h3><p class="spec__note">Notices are inline messages inside a page or form: tint ground, full outline, icon, title, optional body and actions.</p></header><div class="spec__demo"><div class="pb-stack">
 <div class="pb-stack pb-stack--sm">
   <div class="pb-notice" role="status"><span class="pb-icon pb-icon--status-info"></span><p class="pb-notice__title">Maintenance tonight</p><p class="pb-notice__body">Pool scrub runs 02:00–06:00. Expect slow file loads.</p></div>
   <div class="pb-notice" data-status="ok" role="status"><span class="pb-icon pb-icon--status-ok"></span><p class="pb-notice__title">Backup finished</p><button class="pb-btn pb-btn--ghost pb-btn--icon pb-btn--sm" aria-label="Dismiss"><span class="pb-icon pb-icon--close"></span></button></div>
@@ -5482,7 +5481,7 @@ services:
     <div class="pb-dialog__foot"><button type="button" class="pb-btn pb-btn--ghost" data-session-out>Sign out now</button><button type="button" class="pb-btn pb-btn--primary" data-session-stay>Stay signed in</button></div>
   </dialog>
   <p class="pb-note pb-demo-margin-0" data-session-out-note></p>
-</div></div></section><section class="spec" id="c-dialog"><header class="spec__meta"><h3 class="spec__name"><a class="hlink" href="#c-dialog">Dialog</a></h3><p class="spec__note">Dialog is the native &lt;dialog&gt; element, opened with showModal(), in five shapes: confirm, type to confirm, form, long content and drawer..</p></header><div class="spec__demo"><div class="pb-demo-dialog-1">
+</div></div></section><section class="spec" id="c-dialog"><header class="spec__meta"><h3 class="spec__name"><a class="hlink" href="#c-dialog">Dialog</a></h3><p class="spec__note">Dialog is the native &lt;dialog&gt; element, opened with showModal(), in five shapes: confirm, type to confirm, form, long content and drawer.</p></header><div class="spec__demo"><div class="pb-demo-dialog-1">
   <div class="pb-toolbar">
     <button class="pb-btn" data-demo="confirm">Confirm</button>
     <button class="pb-btn pb-btn--danger" data-demo="type"><span class="pb-icon pb-icon--trash"></span>Type to confirm</button>
@@ -6029,7 +6028,7 @@ services:
   <a class="pb-sitehead__brand" href="#"><svg class="pb-logo" viewBox="0 0 48 48" aria-hidden="true"><rect class="pb-logo__bg" width="48" height="48" fill="var(--accent)"/><circle cx="24" cy="25" r="11" fill="none" stroke="var(--on-accent)" stroke-width="4"/><circle cx="32" cy="15" r="3.5" fill="var(--pop-yellow)"/></svg>lab.home</a>
   <ul class="pb-sitenav" aria-label="Main"><li><a class="pb-sitenav__link" href="#">Apps</a></li></ul><span class="pb-sitehead__spacer"></span>
   <div class="pb-sitehead__actions"><button type="button" class="pb-btn pb-btn--ghost pb-btn--icon pb-sitehead__keep" aria-label="Search"><span class="pb-icon pb-icon--search"></span></button><button type="button" class="pb-btn pb-btn--ghost pb-btn--icon pb-sitehead__toggle" data-site-menu aria-expanded="false" aria-controls="m5" aria-label="Open menu"><span class="pb-icon pb-icon--menu"></span></button></div>
-</div><nav class="pb-sitehead__mobile" id="m5" aria-label="Site"><details open><summary>Apps<span class="pb-icon pb-icon--chevron-down"></span></summary><div><a href="#" aria-current="page">snap</a><a href="#">status</a><a href="#">vault</a></div></details><a href="#">Guides</a><a href="#">Pricing</a><a href="#">Sign in</a><a class="pb-btn pb-btn--primary pb-btn--block" href="#">Request access</a></nav></header><div class="pb-siteframe__page"><h1 class="pb-demo-siteheader-1">Phone</h1><p class="pb-demo-siteheader-2">Under 760px the links fold into a menu; groups become disclosures.</p></div></div></div></div></div></section><section class="spec spec--wide" id="c-appshell"><header class="spec__meta"><h3 class="spec__name"><a class="hlink" href="#c-appshell">App shell</a></h3><p class="spec__note">The app shell is the frame every app uses: header, side navigation, main area and footer..</p></header><div class="spec__demo"><div class="pb-demo-appshell-1">
+</div><nav class="pb-sitehead__mobile" id="m5" aria-label="Site"><details open><summary>Apps<span class="pb-icon pb-icon--chevron-down"></span></summary><div><a href="#" aria-current="page">snap</a><a href="#">status</a><a href="#">vault</a></div></details><a href="#">Guides</a><a href="#">Pricing</a><a href="#">Sign in</a><a class="pb-btn pb-btn--primary pb-btn--block" href="#">Request access</a></nav></header><div class="pb-siteframe__page"><h1 class="pb-demo-siteheader-1">Phone</h1><p class="pb-demo-siteheader-2">Under 760px the links fold into a menu; groups become disclosures.</p></div></div></div></div></div></section><section class="spec spec--wide" id="c-appshell"><header class="spec__meta"><h3 class="spec__name"><a class="hlink" href="#c-appshell">App shell</a></h3><p class="spec__note">The app shell is the frame every app uses: header, side navigation, main area and footer.</p></header><div class="spec__demo"><div class="pb-demo-appshell-1">
 <div class="pb-shell pb-shell--contained pb-demo-min-height-640" data-shell>
   <a class="pb-skip" href="#main-c">Skip to content</a>
   <header class="pb-shell__head">
@@ -6310,7 +6309,7 @@ services:
       <button class="pb-btn pb-btn--primary pb-btn--block">Sign in</button>
     </form>
   </div>
-</div></div></section><section class="spec spec--wide" id="c-apitokens"><header class="spec__meta"><h3 class="spec__name"><a class="hlink" href="#c-apitokens">API tokens</a></h3><p class="spec__note">The API tokens page lists tokens, creates them with scopes and shows each one once..</p></header><div class="spec__demo"><div data-tpl="tokens" class="pb-stack">
+</div></div></section><section class="spec spec--wide" id="c-apitokens"><header class="spec__meta"><h3 class="spec__name"><a class="hlink" href="#c-apitokens">API tokens</a></h3><p class="spec__note">The API tokens page lists tokens, creates them with scopes and shows each one once.</p></header><div class="spec__demo"><div data-tpl="tokens" class="pb-stack">
 <header class="pb-pagehead"><nav class="pb-crumbs" aria-label="Breadcrumb"><ol><li><a href="#">Settings</a></li><li><span aria-current="page">API tokens</span></li></ol></nav>
   <h1 class="pb-pagehead__title">API tokens</h1><p class="pb-pagehead__desc">Tokens act as you. Give each one the fewest scopes it needs.</p>
   <div class="pb-pagehead__actions"><button type="button" class="pb-btn pb-btn--primary" data-tok-new><span class="pb-icon pb-icon--plus"></span>New token</button></div></header>
@@ -7779,7 +7778,7 @@ function pbRefresh(el){var go=el.querySelector('[data-refresh-now]'),menu=el.que
   pbOnDoc('visibilitychange',el,function(){if(document.hidden)cancelAnimationFrame(raf);else if(sec){tick();}});
   el.pbSet=set;set(sec);}
 /* Time-series chart: figure.pb-ts[data-ts] with JSON {series:[{name,c,data:[[t,v]]}], unit, h, xFormat:"date", threshold:{v,label}}. Crosshair, legend toggles, drag to zoom. Fires zoom {fromMs,toMs}. */
-function pbTimeSeries(el){var D=JSON.parse((el.querySelector('script[type="application/json"]')||{}).textContent||'{}'),plot=el.querySelector('.pb-ts__plot'),leg=el.querySelector('.pb-ts__legend'),rst=el.querySelector('.pb-ts__reset'),tip=document.createElement('div'),NS='http://www.w3.org/2000/svg',dom=null,off={},W=0,H=0,P={l:40,r:8,t:10,b:22},u=D.unit||'',sel=null,hx=null;
+function pbTimeSeries(el){var D=JSON.parse((el.querySelector('script[type="application/json"]')||{}).textContent||'{}'),plot=el.querySelector('.pb-ts__plot'),leg=el.querySelector('.pb-ts__legend'),rst=el.querySelector('.pb-ts__reset'),tip=document.createElement('div'),NS='http://www.w3.org/2000/svg',dom=null,off={},W=0,H=0,P={l:40,r:8,t:10,b:22},u=D.unit||'',sel=null,hx=null,cid=pbId('pb-ts-clip');
   tip.className='pb-ts__tip';plot.appendChild(tip);plot.tabIndex=0;plot.setAttribute('role','img');
   function S(){return D.series||[];}
   function full(){var a=Infinity,b=-Infinity;S().forEach(function(s){s.data.forEach(function(p){if(p[0]<a)a=p[0];if(p[0]>b)b=p[0];})});return [a,b];}
@@ -7794,27 +7793,33 @@ function pbTimeSeries(el){var D=JSON.parse((el.querySelector('script[type="appli
     if(D.xFormat==='date'){var dd=864e5,st=Math.max(1,Math.ceil(span/dd/nt)),t0=Math.ceil((d[0]-432e5)/dd)*dd+432e5;for(var t=t0;t<=d[1]+1;t+=st*dd)tk.push(t);}
     else for(i=0;i<=nt;i++)tk.push(d[0]+span*i/nt);
     tk.forEach(function(t,k){var x=X(t),a=D.xFormat==='date'?(x<P.l+24?'start':x>W-P.r-24?'end':'middle'):(k===0?'start':k===nt?'end':'middle');h+='<text class="pb-axis" x="'+x+'" y="'+(H-6)+'" text-anchor="'+a+'">'+fmtT(t,span)+'</text>';});
+    /* A zoomed line runs on to the next point outside the range, so lines and areas are clipped to the plot. */
+    h+='<clipPath id="'+cid+'"><rect x="'+(P.l-1)+'" y="0" width="'+Math.max(0,W-P.l-P.r+2)+'" height="'+(H-P.b+2)+'"/></clipPath><g class="pb-ts__data" clip-path="url(#'+cid+')">';
     S().forEach(function(s,si){if(off[s.name])return;var pts=s.data.filter(function(p,k,a){return (p[0]>=d[0]&&p[0]<=d[1])||(a[k+1]&&a[k+1][0]>=d[0]&&p[0]<d[0])||(a[k-1]&&a[k-1][0]<=d[1]&&p[0]>d[1])});if(!pts.length)return;
       var line=pts.map(function(p,k){return (k?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)}).join(' ');
       if(si===0&&D.area!==false)h+='<path class="pb-ts__area" data-s="'+si+'" d="'+line+' L'+X(pts[pts.length-1][0]).toFixed(1)+' '+Y(0)+' L'+X(pts[0][0]).toFixed(1)+' '+Y(0)+'Z" data-style="fill:'+s.c+'"/>';
-      h+='<path class="pb-ts__line" data-s="'+si+'" d="'+line+'" data-style="stroke:'+s.c+'"'+(s.dash?' stroke-dasharray="5 4"':'')+'/>';});
+      h+='<path class="pb-ts__line" data-s="'+si+'" d="'+line+'" data-style="stroke:'+s.c+'"'+(s.dash?' stroke-dasharray="5 4"':'')+'/>';});h+='</g>';
     if(D.threshold){h+='<line class="pb-ts__threshold" x1="'+P.l+'" x2="'+(W-P.r)+'" y1="'+Y(D.threshold.v)+'" y2="'+Y(D.threshold.v)+'"/><text class="pb-ts__thlabel" x="'+(W-P.r)+'" y="'+(Y(D.threshold.v)-6)+'" text-anchor="end">'+pbEsc(D.threshold.label||'')+'</text>';}
     h+='<g class="pb-ts__hover"></g><rect class="pb-ts__sel" x="0" y="'+P.t+'" width="0" height="'+(H-P.t-P.b)+'" data-style="display:none"/>';
     var svg=plot.querySelector('svg');if(!svg){svg=document.createElementNS(NS,'svg');plot.insertBefore(svg,tip);}svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.innerHTML=h,pbStyled(svg);
     plot.setAttribute('aria-label',(el.querySelector('.pb-eyebrow')||{}).textContent+': '+vis.map(function(s){var l=s.data[s.data.length-1];return s.name+' '+fmtV(l[1])+u}).join(', ')+'. Arrow keys read values.');
     if(rst)rst.hidden=!dom;legend();if(hx!=null)hover(hx);}
   function legend(){if(!leg)return;leg.innerHTML=S().map(function(s){var l=s.data[s.data.length-1];return '<li><button type="button" data-n="'+pbEsc(s.name)+'" aria-pressed="'+!off[s.name]+'" title="Click to hide, Alt-click to show only this"><i data-style="--c:'+s.c+'"></i>'+pbEsc(s.name)+' <span>'+fmtV(l[1])+u+'</span></button></li>'}).join(''),pbStyled(leg);}
-  function near(s,t){var a=s.data,lo=0,hi=a.length-1;while(hi-lo>1){var m=(lo+hi)>>1;if(a[m][0]<t)lo=m;else hi=m;}return Math.abs(a[lo][0]-t)<Math.abs(a[hi][0]-t)?a[lo]:a[hi];}
-  function hover(x){hx=x;var d=el._d,X=el._X,Y=el._Y;if(!d)return;var t=d[0]+(x-P.l)/(W-P.l-P.r)*(d[1]-d[0]);if(x<P.l||x>W-P.r){out();return;}var g=plot.querySelector('.pb-ts__hover'),vis=S().filter(function(s){return !off[s.name]});if(!vis.length)return;var p0=near(vis[0],t),cx=X(p0[0]);
-    var h='<line class="pb-ts__cross" x1="'+cx+'" x2="'+cx+'" y1="'+P.t+'" y2="'+(H-P.b)+'"/>';vis.forEach(function(s){var p=near(s,t);h+='<circle class="pb-ts__dot" cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="4" data-style="fill:'+s.c+'"/>';});g.innerHTML=h,pbStyled(g);
-    tip.innerHTML='<b>'+(D.xFormat==='date'?new Date(p0[0]).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'}):new Date(p0[0]).toLocaleString(undefined,{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}))+'</b>'+S().map(function(s){var p=near(s,t);return '<span class="pb-bars__tr"'+(off[s.name]?' data-off':'')+'><i data-style="--c:'+s.c+'"></i>'+pbEsc(s.name)+'<span>'+fmtV(p[1])+u+'</span></span>'}).join(''),pbStyled(tip);
+  function inDom(s){var d=el._d;return s.data.filter(function(p){return p[0]>=d[0]&&p[0]<=d[1]});}
+  function near(s,t){var a=inDom(s);if(!a.length)return null;var lo=0,hi=a.length-1;while(hi-lo>1){var m=(lo+hi)>>1;if(a[m][0]<t)lo=m;else hi=m;}return Math.abs(a[lo][0]-t)<Math.abs(a[hi][0]-t)?a[lo]:a[hi];}
+  function hover(x){hx=x;var d=el._d,X=el._X,Y=el._Y;if(!d)return;var t=d[0]+(x-P.l)/(W-P.l-P.r)*(d[1]-d[0]);if(x<P.l||x>W-P.r){out();return;}var g=plot.querySelector('.pb-ts__hover'),vis=S().filter(function(s){return !off[s.name]});var p0=null;vis.forEach(function(s){p0=p0||near(s,t);});if(!p0){out();return;}var cx=X(p0[0]);
+    var h='<line class="pb-ts__cross" x1="'+cx+'" x2="'+cx+'" y1="'+P.t+'" y2="'+(H-P.b)+'"/>';vis.forEach(function(s){var p=near(s,t);if(p)h+='<circle class="pb-ts__dot" cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="4" data-style="fill:'+s.c+'"/>';});g.innerHTML=h,pbStyled(g);
+    tip.innerHTML='<b>'+(D.xFormat==='date'?new Date(p0[0]).toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'}):new Date(p0[0]).toLocaleString(undefined,{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}))+'</b>'+S().map(function(s){var p=near(s,t);if(!p)return '';return '<span class="pb-bars__tr"'+(off[s.name]?' data-off':'')+'><i data-style="--c:'+s.c+'"></i>'+pbEsc(s.name)+'<span>'+fmtV(p[1])+u+'</span></span>'}).join(''),pbStyled(tip);
     tip.setAttribute('data-show','');var tw=tip.offsetWidth;tip.style.left=(cx+14+tw>W?cx-14-tw:cx+14)+'px';}
   function out(){hx=null;tip.removeAttribute('data-show');var g=plot.querySelector('.pb-ts__hover');if(g)g.innerHTML='',pbStyled(g);}
   plot.addEventListener('pointermove',function(e){var r=plot.getBoundingClientRect(),x=e.clientX-r.left;if(sel){var a=Math.max(P.l,Math.min(sel,x)),b=Math.min(W-P.r,Math.max(sel,x)),R=plot.querySelector('.pb-ts__sel');R.style.display='';R.setAttribute('x',a);R.setAttribute('width',b-a);}hover(x);});
   plot.addEventListener('pointerleave',function(){if(!sel)out();});
   plot.addEventListener('pointerdown',function(e){if(e.button!==0)return;var r=plot.getBoundingClientRect();sel=e.clientX-r.left;plot.setPointerCapture(e.pointerId);});
   plot.addEventListener('pointerup',function(e){if(sel==null)return;var r=plot.getBoundingClientRect(),x=e.clientX-r.left,a=Math.min(sel,x),b=Math.max(sel,x);sel=null;var R=plot.querySelector('.pb-ts__sel');if(R)R.style.display='none';
-    if(b-a>8){var d=el._d,span=d[1]-d[0],ta=d[0]+(Math.max(P.l,a)-P.l)/(W-P.l-P.r)*span,tb=d[0]+(Math.min(W-P.r,b)-P.l)/(W-P.l-P.r)*span;dom=[ta,tb];draw();pbEmit(el,'pb:zoom',{fromMs:ta,toMs:tb});}});
+    if(b-a>8){var d=el._d,span=d[1]-d[0],ta=d[0]+(Math.max(P.l,a)-P.l)/(W-P.l-P.r)*span,tb=d[0]+(Math.min(W-P.r,b)-P.l)/(W-P.l-P.r)*span;
+      /* Fewer than two points draw no line: leave the range as it was. */
+      if(!S().some(function(s){return !off[s.name]&&s.data.filter(function(p){return p[0]>=ta&&p[0]<=tb}).length>1}))return;
+      dom=[ta,tb];draw();pbEmit(el,'pb:zoom',{fromMs:ta,toMs:tb});}});
   plot.addEventListener('keydown',function(e){var d=el._d;if(!d)return;var step=(W-P.l-P.r)/40;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();hover(Math.max(P.l,Math.min(W-P.r,(hx==null?W-P.r:hx)+(e.key==='ArrowRight'?step:-step))));}else if(e.key==='Escape'){out();if(dom){dom=null;draw();pbEmit(el,'pb:zoom',null);}}});
   plot.addEventListener('blur',out);
   if(leg)leg.addEventListener('click',function(e){var b=e.target.closest('[data-n]');if(!b)return;var n=b.dataset.n;if(e.altKey){var solo=S().every(function(s){return s.name===n||off[s.name]});S().forEach(function(s){off[s.name]=solo?false:s.name!==n});}else{off[n]=!off[n];if(S().every(function(s){return off[s.name]}))off[n]=false;}draw();});
