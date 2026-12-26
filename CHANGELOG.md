@@ -26,6 +26,8 @@
 
   These now use Stack, or patchbay.css spaces them itself: a chart's title and legend, a radio group's legend, the inline action sheet and FilePreview's actions. ShareDialog's invite error is a `pb-field__error`.
 - Guide and checks: `COMPONENT-GUIDE.md` has a "Space between components" section (which gap for which neighbors, which containers already space their children, where feedback goes), and DESIGN.md's Layout states the rule. The build stops when a `pb-demo-*` class gives a kit element its margin or gap. `tests/k-spacing.spec.mjs` loads the examples without `demo.css` and fails if stacked components touch.
+- Time-series chart: a zoomed chart no longer draws its lines and areas outside the plot. The crosshair and tooltip read only points inside the range, and a drag over fewer than two points no longer zooms to an empty chart.
+- Media grid: `.pb-mediagrid` honors `--tile-min` again. A second rule had capped tiles at 220px; tiles now share the full row.
 
 ### Breaking (see the migration table below)
 - **Fields:** `div.pb-field` > `label.pb-field__label[for]` + the control with `aria-describedby` (help, error) replaces `label.pb-field` wrapping everything, which made help and error text part of the control's name. Errors are `.pb-field__error#…-error` plus `aria-invalid` on the control; `[data-invalid]` / `:has([aria-invalid=true])` style it. Several controls under one label: `div.pb-field[role=group][aria-labelledby]`.

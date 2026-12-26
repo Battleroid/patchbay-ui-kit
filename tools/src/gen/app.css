@@ -128,7 +128,6 @@ a.pb-media__name:hover { text-decoration: underline; }
 
 /* A busy button keeps its label ("Syncing…") and ignores clicks. */
 button[aria-busy="true"] { cursor: progress; pointer-events: none; opacity: 0.75; }
-.pb-mediagrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 220px)); gap: var(--space-3); width: 100%; }
 .pb-ring__pct { font: 500 var(--pb-text-12)/16px var(--font-mono); font-variant-numeric: tabular-nums; }
 .pb-ring:has(.pb-ring__pct) { width: auto; grid-auto-flow: column; gap: 6px; padding-inline: 8px; }
 
